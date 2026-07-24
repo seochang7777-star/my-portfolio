@@ -5,14 +5,17 @@ import {
   Braces,
   ChevronDown,
   Database,
+  ExternalLink,
   Mail,
   Menu,
   Sparkles,
   X,
 } from "lucide-react";
 import todayMenu1 from "./assets/projects/today-menu-1.png";
-import todayMenu2 from "./assets/projects/today-menu-2.png";
+import todayMenu2 from "./assets/projects/today-menu-2-updated.png";
 import seoulBike1 from "./assets/projects/seoul-bike-1.png";
+import seoulBikeYearlyComparison from "./assets/projects/seoul-bike-yearly-comparison.png";
+import seoulBikeWeekdayTrend from "./assets/projects/seoul-bike-weekday-trend.png";
 import ecommerce1 from "./assets/projects/ecommerce-1.png";
 import ecommerce2 from "./assets/projects/ecommerce-2.png";
 import bookstore1 from "./assets/projects/bookstore-1.png";
@@ -25,6 +28,7 @@ const techIcons = {
   Flask: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
   PostgreSQL: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
   "Google Colab": "https://colab.research.google.com/img/colab_favicon_256px.png",
+  "Machine Learning": "https://cdn.simpleicons.org/scikitlearn/F7931E",
   Docker: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   "Docker Compose": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
@@ -51,7 +55,10 @@ const projects = [
     highlights: ["Canvas API 기반 미니게임 5종 개발", "마이페이지·추천 로그 UX 개선", "Oracle Cloud · Docker Compose 배포"],
     stack: ["React", "JavaScript", "PostgreSQL", "Docker Compose"],
     images: [todayMenu1, todayMenu2],
-    github: "https://github.com/today-menu-ap/today-menu",
+    links: [
+      { label: "GitHub", url: "https://github.com/today-menu-ap/today-menu", type: "github" },
+      { label: "Live Site", url: "https://today-menu-git-main-sdhuen01-3018s-projects.vercel.app", type: "external" },
+    ],
     tone: "blue",
   },
   {
@@ -64,9 +71,18 @@ const projects = [
     role: "이용자 유형 분석 · 수요 패턴 분석",
     contribution: 25,
     highlights: ["지역·시간대별 수요 집중 구간 분석", "이용자 유형별 이동 패턴 비교", "LightGBM 기반 수요 예측 모델링"],
-    stack: ["Python", "Google Colab", "Git"],
-    images: [seoulBike1],
-    github: "https://github.com/seoul-public-bike/seoul-public-bike",
+    modelResults: [
+      { label: "분류 최적 모델", model: "LightGBM", primary: "Accuracy 91.0%", secondary: "F1-Score 0.89" },
+      { label: "최종 수요 예측", model: "Ensemble", primary: "MAE 7.6", secondary: "MAPE 4.8%" },
+      { label: "단일 모델 최고 성능", model: "LightGBM", primary: "MAE 20.5", secondary: "RMSE 26.7" },
+    ],
+    stack: ["Python", "Machine Learning", "Google Colab", "Git"],
+    images: [seoulBike1, seoulBikeYearlyComparison, seoulBikeWeekdayTrend],
+    imageFit: "contain",
+    links: [
+      { label: "GitHub", url: "https://github.com/seoul-public-bike/seoul-public-bike", type: "github" },
+      { label: "HuggingFace 대시보드", url: "https://huggingface.co/spaces/qkrdpdls603/seoul_public_bike", type: "dashboard" },
+    ],
     tone: "mint",
   },
   {
@@ -81,7 +97,10 @@ const projects = [
     highlights: ["상품 옵션과 구매 흐름 UI 구현", "장바구니·찜 데이터 연동", "ERD 기반 데이터베이스 설계 및 Docker 배포"],
     stack: ["Flask", "Python", "Docker", "Git"],
     images: [ecommerce1, ecommerce2],
-    github: "https://github.com/project-flask/flask_project",
+    links: [
+      { label: "GitHub", url: "https://github.com/project-flask/flask_project", type: "github" },
+      { label: "Docker Hub", url: "https://hub.docker.com/r/seungchan1122/reborn", type: "external" },
+    ],
     tone: "orange",
   },
   {
@@ -96,7 +115,7 @@ const projects = [
     highlights: ["메인·상세 페이지 전체 UI/UX 설계", "카테고리별 도서 탐색 및 검색 기능", "OpenAPI 데이터 연동과 사용자 경험 개선"],
     stack: ["JavaScript", "Git"],
     images: [bookstore1, bookstore2],
-    github: "https://changhwan0411.github.io/bookstore/",
+    links: [{ label: "Live Site", url: "https://changhwan0411.github.io/bookstore/", type: "external" }],
     tone: "violet",
   },
 ];
@@ -143,15 +162,35 @@ function ProjectCard({ project }) {
         <ul className="project-highlights">
           {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
         </ul>
+        {project.modelResults && (
+          <div className="model-results">
+            <div className="model-results-heading"><span>MODEL PERFORMANCE</span><b>최종 모델링 결과</b></div>
+            <div className="model-result-grid">
+              {project.modelResults.map((result) => (
+                <div key={result.label}>
+                  <span>{result.label}</span>
+                  <strong>{result.model}</strong>
+                  <b>{result.primary}</b>
+                  <em>{result.secondary}</em>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="stack-list">
           {project.stack.map((tech) => <Stack key={tech} name={tech} />)}
         </div>
-        <a className="github-link" href={project.github} target="_blank" rel="noreferrer">
-          <GithubIcon size={17} /> GitHub <ArrowDownRight size={16} />
-        </a>
+        <div className="project-links">
+          {project.links.map((link) => (
+            <a className={`github-link ${link.type === "dashboard" ? "dashboard-link" : ""}`} href={link.url} target="_blank" rel="noreferrer" key={link.url}>
+              {link.type === "github" ? <GithubIcon size={17} /> : <ExternalLink size={16} />}
+              {link.label} <ArrowDownRight size={16} />
+            </a>
+          ))}
+        </div>
       </div>
 
-      <button className="project-visual" type="button" onClick={nextImage} aria-label="프로젝트 이미지 변경">
+      <button className={`project-visual ${project.imageFit === "contain" ? "image-contain" : ""}`} type="button" onClick={nextImage} aria-label="프로젝트 이미지 변경">
         <div className="browser-bar"><i /><i /><i /><span>project preview</span></div>
         <img src={project.images[imageIndex]} alt={`${project.title} 프로젝트 화면`} />
         {project.images.length > 1 && <span className="image-hint">click to view next</span>}
@@ -181,7 +220,7 @@ export default function Portfolio() {
             <button key={id} className={active === id ? "active" : ""} onClick={() => navigate(id)}>{label}</button>
           ))}
         </div>
-        <button className="nav-contact" onClick={() => navigate("contact")}>Let&apos;s talk <ArrowDownRight size={16} /></button>
+        <a className="nav-contact" href="mailto:fani411@naver.com">Let&apos;s talk <ArrowDownRight size={16} /></a>
       </nav>
 
       {active === "home" && <section id="home" className="hero-section page-enter">
