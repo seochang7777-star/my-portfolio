@@ -50,7 +50,7 @@ const projects = [
     subtitle: "생성형 AI 기반 메뉴 추천 서비스",
     description:
       "기획부터 개발·배포·운영까지 전 과정을 경험한 AI 메뉴 추천 서비스입니다. 사용자가 더 즐겁게 서비스를 탐색할 수 있도록 마이페이지와 5종의 미니게임을 직접 구현했습니다.",
-    role: "서비스 기획 · 프론트엔드 개발 · 배포 및 운영",
+    role: "마이페이지 · 프론트엔드 개발 · 프로필(회원정보) 수정 · 미니게임 개발 ",
     contribution: 25,
     highlights: ["Canvas API 기반 미니게임 5종 개발", "마이페이지·추천 로그 UX 개선", "Oracle Cloud · Docker Compose 배포"],
     stack: ["React", "JavaScript", "PostgreSQL", "Docker Compose"],
@@ -68,7 +68,7 @@ const projects = [
     subtitle: "데이터로 읽는 지역별 이용 패턴",
     description:
       "서울시 공공자전거 데이터를 바탕으로 이용자 유형과 시간대별 수요 패턴을 분석한 팀 프로젝트입니다. 분석 결과를 활용해 지역별 특성에 맞는 운영 인사이트를 도출했습니다.",
-    role: "이용자 유형 분석 · 수요 패턴 분석",
+    role: "내외국인 이용자 유형 분석 · 수요 패턴 분석",
     contribution: 25,
     highlights: ["지역·시간대별 수요 집중 구간 분석", "이용자 유형별 이동 패턴 비교", "LightGBM 기반 수요 예측 모델링"],
     modelResults: [
@@ -92,7 +92,7 @@ const projects = [
     subtitle: "중고 거래 플랫폼 핵심 기능 구현",
     description:
       "Flask와 SQLAlchemy로 구축한 중고 거래 플랫폼입니다. 상품 상세, 장바구니, 찜 기능을 맡아 사용자 흐름이 자연스럽게 이어지는 화면과 데이터 연동을 구현했습니다.",
-    role: "상품 상세 · 장바구니 · 찜 기능 개발",
+    role: "상품 상세페이지 ·  찜 기능 개발",
     contribution: 25,
     highlights: ["상품 옵션과 구매 흐름 UI 구현", "장바구니·찜 데이터 연동", "ERD 기반 데이터베이스 설계 및 Docker 배포"],
     stack: ["Flask", "Python", "Docker", "Git"],
@@ -113,7 +113,7 @@ const projects = [
     role: "기획 · UI/UX 설계 · 프론트엔드 개발 · API 연동",
     contribution: 100,
     highlights: ["메인·상세 페이지 전체 UI/UX 설계", "카테고리별 도서 탐색 및 검색 기능", "OpenAPI 데이터 연동과 사용자 경험 개선"],
-    stack: ["JavaScript", "Git"],
+    stack: ["HTML", "CSS", "JavaScript"],
     images: [bookstore1, bookstore2],
     links: [{ label: "Live Site", url: "https://changhwan0411.github.io/bookstore/", type: "external" }],
     tone: "violet",
